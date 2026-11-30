@@ -1,0 +1,436 @@
+1.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define N 12
+
+typedef struct {
+    char nome[50];
+    float preco;
+} Produto;
+
+int main() {
+    int numeros[N];
+    int visitado[N] = {0};
+    int pares[N], qtdPares = 0;
+    int totalProdutos = 0;
+
+    // 1. Ler os 12 numeros
+    for (int i = 0; i < N; i++) {
+        printf("Digite o numero %d: ", i + 1);
+        scanf("%d", &numeros[i]);
+    }
+
+    // 2. Contar ocorrencias e descobrir quantos produtos serao cadastrados
+    for (int i = 0; i < N; i++) {
+        if (visitado[i] == 1)
+            continue;
+
+        int cont = 0;
+
+        for (int j = 0; j < N; j++) {
+            if (numeros[i] == numeros[j]) {
+                cont++;
+                visitado[j] = 1;
+            }
+        }
+
+        printf("Numero %d aparece %d vezes.\n", numeros[i], cont);
+
+        if (cont % 2 == 0) {
+            pares[qtdPares] = numeros[i];
+            qtdPares++;
+        } else {
+            totalProdutos += numeros[i];
+        }
+    }
+
+    // 3. Ordenar numeros pares em ordem decrescente
+    for (int i = 0; i < qtdPares - 1; i++) {
+        for (int j = i + 1; j < qtdPares; j++) {
+            if (pares[i] < pares[j]) {
+                int temp = pares[i];
+                pares[i] = pares[j];
+                pares[j] = temp;
+            }
+        }
+    }
+
+    // 4. Reservar memoria para os produtos
+    Produto *produtos = NULL;
+
+    if (totalProdutos > 0) {
+        produtos = malloc(totalProdutos * sizeof(Produto));
+
+        if (produtos == NULL) {
+            printf("Erro de memoria!\n");
+            return 1;
+        }
+    }
+
+    // 5. Cadastrar produtos
+    int pos = 0;
+
+    for (int i = 0; i < N; i++) {
+        if (visitado[i] == 1) {
+            int cont = 0;
+
+            for (int j = 0; j < N; j++) {
+                if (numeros[i] == numeros[j])
+                    cont++;
+            }
+
+            // Evitar cadastrar o mesmo grupo duas vezes
+            if (cont % 2 != 0 && pos == 0) {
+                // O cadastro sera feito no bloco abaixo
+            }
+        }
+    }
+
+    // Refazer a contagem usando um vetor de controle
+    int cadastrados[N] = {0};
+
+    for (int i = 0; i < N; i++) {
+        if (cadastrados[i])
+            continue;
+
+        int cont = 0;
+
+        for (int j = 0; j < N; j++) {
+            if (numeros[i] == numeros[j]) {
+                cont++;
+                cadastrados[j] = 1;
+            }
+        }
+
+        if (cont % 2 != 0) {
+            for (int k = 0; k < numeros[i]; k++) {
+                printf("Produto %d - Nome: ", pos + 1);
+                scanf(" %49[^\n]", produtos[pos].nome);
+
+                printf("Preco: ");
+                scanf("%f", &produtos[pos].preco);
+
+                pos++;
+            }
+        }
+    }
+
+    // 6. Ordenar produtos alfabeticamente
+    for (int i = 0; i < totalProdutos - 1; i++) {
+        for (int j = i + 1; j < totalProdutos; j++) {
+            if (strcmp(produtos[i].nome, produtos[j].nome) > 0) {
+                Produto temp = produtos[i];
+                produtos[i] = produtos[j];
+                produtos[j] = temp;
+            }
+        }
+    }
+
+    // 7. Mostrar os numeros originais
+    printf("\nNumeros informados:\n");
+
+    for (int i = 0; i < N; i++)
+        printf("%d ", numeros[i]);
+
+    // 8. Mostrar produtos
+    printf("\n\nProdutos em ordem alfabetica:\n");
+
+    for (int i = 0; i < totalProdutos; i++) {
+        printf("%s - R$ %.2f\n",
+               produtos[i].nome, produtos[i].preco);
+    }
+
+    // 9. Mostrar segundo vetor
+    printf("\nNumeros com ocorrencia par:\n");
+
+    for (int i = 0; i < qtdPares; i++)
+        printf("%d ", pares[i]);
+
+    free(produtos);
+
+    return 0;
+}
+
+2.
+#include <stdio.h>
+
+int main() {
+    int numeros[10];
+    int positivosPares[10], negativosImpares[10];
+    int qtdP = 0, qtdN = 0;
+
+    // Ler os 10 numeros
+    for (int i = 0; i < 10; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &numeros[i]);
+
+        if (numeros[i] > 0 && numeros[i] % 2 == 0) {
+            positivosPares[qtdP] = numeros[i];
+            qtdP++;
+        }
+
+        if (numeros[i] < 0 && numeros[i] % 2 != 0) {
+            negativosImpares[qtdN] = numeros[i];
+            qtdN++;
+        }
+    }
+
+    // Ordenar positivos pares
+    for (int i = 0; i < qtdP - 1; i++) {
+        for (int j = i + 1; j < qtdP; j++) {
+            if (positivosPares[i] > positivosPares[j]) {
+                int temp = positivosPares[i];
+                positivosPares[i] = positivosPares[j];
+                positivosPares[j] = temp;
+            }
+        }
+    }
+
+    // Ordenar negativos impares
+    for (int i = 0; i < qtdN - 1; i++) {
+        for (int j = i + 1; j < qtdN; j++) {
+            if (negativosImpares[i] > negativosImpares[j]) {
+                int temp = negativosImpares[i];
+                negativosImpares[i] = negativosImpares[j];
+                negativosImpares[j] = temp;
+            }
+        }
+    }
+
+    printf("\nPositivos e pares:\n");
+
+    for (int i = 0; i < qtdP; i++)
+        printf("%d ", positivosPares[i]);
+
+    printf("\n\nNegativos e impares:\n");
+
+    for (int i = 0; i < qtdN; i++)
+        printf("%d ", negativosImpares[i]);
+
+    return 0;
+}
+
+3.
+#include <stdio.h>
+#include <string.h>
+
+#define N 15
+#define MAX_ANIMAIS 100
+
+int ehPrimo(int n) {
+    if (n < 2)
+        return 0;
+
+    for (int i = 2; i <= n / i; i++) {
+        if (n % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
+
+int main() {
+    int numeros[N];
+    int visitado[N] = {0};
+    char animais[MAX_ANIMAIS][50];
+    int qtdAnimais = 0;
+
+    // Ler os 15 numeros
+    for (int i = 0; i < N; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &numeros[i]);
+    }
+
+    // Cadastrar animais para numeros primos com ocorrencia impar
+    for (int i = 0; i < N; i++) {
+        if (visitado[i])
+            continue;
+
+        int cont = 0;
+
+        for (int j = 0; j < N; j++) {
+            if (numeros[i] == numeros[j]) {
+                cont++;
+                visitado[j] = 1;
+            }
+        }
+
+        if (ehPrimo(numeros[i]) && cont % 2 != 0) {
+            int soma = numeros[i] * cont;
+
+            printf("\nO numero %d aparece %d vezes.\n",
+                   numeros[i], cont);
+
+            printf("Cadastre %d animais:\n", soma);
+
+            for (int k = 0; k < soma; k++) {
+                if (qtdAnimais >= MAX_ANIMAIS) {
+                    printf("Limite de animais atingido.\n");
+                    return 1;
+                }
+
+                printf("Animal %d: ", qtdAnimais + 1);
+                scanf(" %49[^\n]", animais[qtdAnimais]);
+
+                qtdAnimais++;
+            }
+        }
+    }
+
+    // Verificar numeros com ocorrencia par
+    int visitado2[N] = {0};
+
+    printf("\nCorrespondencias:\n");
+
+    for (int i = 0; i < N; i++) {
+        if (visitado2[i])
+            continue;
+
+        int cont = 0;
+
+        for (int j = 0; j < N; j++) {
+            if (numeros[i] == numeros[j]) {
+                cont++;
+                visitado2[j] = 1;
+            }
+        }
+
+        if (cont % 2 == 0) {
+            int posicao = numeros[i];
+
+            if (posicao >= 1 && posicao <= qtdAnimais) {
+                printf("%d. %s\n",
+                       posicao, animais[posicao - 1]);
+            } else {
+                printf("%d. Nao existe correspondencia.\n",
+                       posicao);
+            }
+        }
+    }
+
+    return 0;
+}
+
+4.
+#include <stdio.h>
+
+#define N 5
+
+int ehPrimo(int n) {
+    if (n < 2)
+        return 0;
+
+    for (int i = 2; i <= n / i; i++) {
+        if (n % i == 0)
+            return 0;
+    }
+
+    return 1;
+}
+
+int somaFibonacci(int quantidade) {
+    int a = 0, b = 1, soma = 0;
+
+    for (int i = 0; i < quantidade; i++) {
+        soma += a;
+
+        int proximo = a + b;
+        a = b;
+        b = proximo;
+    }
+
+    return soma;
+}
+
+int main() {
+    char nomes[N][50];
+    int numeros[N], resultados[N];
+    int premiado[N] = {0};
+
+    // Cadastrar apostadores
+    for (int i = 0; i < N; i++) {
+        printf("Nome do apostador: ");
+        scanf(" %49[^\n]", nomes[i]);
+
+        do {
+            printf("Digite um numero positivo: ");
+            scanf("%d", &numeros[i]);
+        } while (numeros[i] <= 0);
+
+        resultados[i] = somaFibonacci(numeros[i]);
+    }
+
+    // Primeiro lugar: maior resultado primo
+    int primeiro = -1;
+
+    for (int i = 0; i < N; i++) {
+        if (ehPrimo(resultados[i])) {
+            if (primeiro == -1 ||
+                resultados[i] > resultados[primeiro]) {
+                primeiro = i;
+            }
+        }
+    }
+
+    if (primeiro != -1)
+        premiado[primeiro] = 1;
+
+    // Segundo lugar: maior resultado par
+    int segundo = -1;
+
+    for (int i = 0; i < N; i++) {
+        if (!premiado[i] && resultados[i] % 2 == 0) {
+            if (segundo == -1 ||
+                resultados[i] > resultados[segundo]) {
+                segundo = i;
+            }
+        }
+    }
+
+    if (segundo != -1)
+        premiado[segundo] = 1;
+
+    // Calcular media
+    float soma = 0;
+
+    for (int i = 0; i < N; i++)
+        soma += resultados[i];
+
+    float media = soma / N;
+
+    // Terceiro lugar: maior resultado acima da media
+    int terceiro = -1;
+
+    for (int i = 0; i < N; i++) {
+        if (!premiado[i] && resultados[i] > media) {
+            if (terceiro == -1 ||
+                resultados[i] > resultados[terceiro]) {
+                terceiro = i;
+            }
+        }
+    }
+
+    // Mostrar vencedores
+    printf("\n--- VENCEDORES ---\n");
+
+    if (primeiro != -1)
+        printf("1 lugar: %s\n", nomes[primeiro]);
+    else
+        printf("1 lugar: Sem vencedor\n");
+
+    if (segundo != -1)
+        printf("2 lugar: %s\n", nomes[segundo]);
+    else
+        printf("2 lugar: Sem vencedor\n");
+
+    if (terceiro != -1)
+        printf("3 lugar: %s\n", nomes[terceiro]);
+    else
+        printf("3 lugar: Sem vencedor\n");
+
+    return 0;
+}
+
+
