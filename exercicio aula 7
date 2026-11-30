@@ -1,0 +1,247 @@
+Exercícios:
+
+1. 
+
+#include <stdio.h>        
+
+int main() {
+    int numero, pares = 0, impares = 0;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &numero);
+
+        if (numero % 2 == 0) {
+            pares++;
+        } else {
+            impares++;
+        }
+    }
+
+    printf("Quantidade de pares: %d\n", pares);
+    printf("Quantidade de impares: %d\n", impares);
+
+    return 0;
+}
+
+
+
+2. 
+
+#include <stdio.h>
+
+int main() {
+    float n1, n2, n3, media;
+    int aprovados = 0, recuperacao = 0, reprovados = 0;
+    char resposta;
+
+    do {
+        printf("Digite as tres notas: ");
+        scanf("%f %f %f", &n1, &n2, &n3);
+
+        media = (n1 + n2 + n3) / 3;
+
+        printf("Media: %.2f\n", media);
+
+        if (media >= 7) {
+            printf("Aprovado!\n");
+            aprovados++;
+        } else if (media >= 5) {
+            printf("Recuperacao!\n");
+            recuperacao++;
+        } else {
+            printf("Reprovado!\n");
+            reprovados++;
+        }
+
+        printf("Deseja continuar? (S/N): ");
+        scanf(" %c", &resposta);
+
+    } while (resposta == 'S' || resposta == 's');
+
+    printf("Aprovados: %d\n", aprovados);
+    printf("Recuperacao: %d\n", recuperacao);
+    printf("Reprovados: %d\n", reprovados);
+
+    return 0;
+}
+
+
+3.
+
+#include <stdio.h>
+
+int main() {
+    int numero, maior, menor;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("Digite um numero: ");
+        scanf("%d", &numero);
+
+        if (i == 1) {
+            maior = numero;
+            menor = numero;
+        } else {
+            if (numero > maior) {
+                maior = numero;
+            }
+
+            if (numero < menor) {
+                menor = numero;
+            }
+        }
+    }
+
+    printf("Maior numero: %d\n", maior);
+    printf("Menor numero: %d\n", menor);
+    printf("Diferenca: %d\n", maior - menor);
+
+    return 0;
+}
+
+
+4. 
+
+#include <stdio.h>
+
+int main() {
+    int numero;
+    int somaPositivos = 0, somaNegativos = 0;
+    int qtdPositivos = 0, qtdNegativos = 0;
+
+    do {
+        printf("Digite um numero (0 para parar): ");
+        scanf("%d", &numero);
+
+        if (numero > 0) {
+            somaPositivos += numero;
+            qtdPositivos++;
+        } else if (numero < 0) {
+            somaNegativos += numero;
+            qtdNegativos++;
+        }
+
+    } while (numero != 0);
+
+    printf("Soma dos positivos: %d\n", somaPositivos);
+    printf("Soma dos negativos: %d\n", somaNegativos);
+    printf("Quantidade de positivos: %d\n", qtdPositivos);
+    printf("Quantidade de negativos: %d\n", qtdNegativos);
+
+    return 0;
+}
+
+5. 
+
+#include <stdio.h>
+
+int main() {
+    int numero;
+    char resposta;
+
+    do {
+        printf("Digite um numero: ");
+        scanf("%d", &numero);
+
+        for (int i = 1; i <= 10; i++) {
+            printf("%d x %d = %d\n", numero, i, numero * i);
+        }
+
+        printf("Deseja outra tabuada? (S/N): ");
+        scanf(" %c", &resposta);
+
+    } while (resposta == 'S' || resposta == 's');
+
+    return 0;
+}
+
+
+6.
+
+#include <stdio.h>
+
+int main() {
+    int numero, divisores;
+    char resposta;
+
+    do {
+        printf("Digite um numero: ");
+        scanf("%d", &numero);
+
+        divisores = 0;
+
+        for (int i = 1; i <= numero; i++) {
+            if (numero % i == 0) {
+                divisores++;
+            }
+        }
+
+        if (numero > 1 && divisores == 2) {
+            printf("O numero e primo.\n");
+        } else {
+            printf("O numero nao e primo.\n");
+        }
+
+        printf("Deseja testar outro numero? (S/N): ");
+        scanf(" %c", &resposta);
+
+    } while (resposta == 'S' || resposta == 's');
+
+    return 0;
+}
+
+7. 
+
+#include <stdio.h>
+
+int main() {
+    int numero, fatorial = 1;
+
+    do {
+        printf("Digite um numero entre 0 e 10: ");
+        scanf("%d", &numero);
+
+    } while (numero < 0 || numero > 10);
+
+    for (int i = 1; i <= numero; i++) {
+        fatorial *= i;
+    }
+
+    printf("%d! = %d\n", numero, fatorial);
+
+    return 0;
+}
+
+
+8.
+
+#include <stdio.h>
+
+int main() {
+    int secreto = 42;
+    int palpite;
+    int tentativas = 0;
+
+    while (tentativas < 10) {
+        printf("Digite seu palpite (1 a 100): ");
+        scanf("%d", &palpite);
+
+        tentativas++;
+
+        if (palpite < secreto) {
+            printf("O numero secreto e maior!\n");
+        } else if (palpite > secreto) {
+            printf("O numero secreto e menor!\n");
+        } else {
+            printf("Parabens! Voce acertou!\n");
+            printf("Tentativas: %d\n", tentativas);
+            return 0;
+        }
+    }
+
+    printf("Voce nao acertou!\n");
+    printf("O numero secreto era: %d\n", secreto);
+    printf("Tentativas: %d\n", tentativas);
+
+    return 0;
+}
